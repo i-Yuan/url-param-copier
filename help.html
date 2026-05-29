@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>URL 参数粘贴替换 · 使用说明</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf3 100%);
+      color: #1f2329;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px 48px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .hero {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 28px;
+    }
+    .logo {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #4285f4, #1a73e8);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(66,133,244,0.3);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+    .subtitle { color: #5f6368; font-size: 14px; margin: 0; }
+    h2 {
+      font-size: 16px;
+      margin: 28px 0 12px;
+      color: #1a73e8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 22px; height: 22px;
+      background: #1a73e8;
+      color: white;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    p { margin: 8px 0; font-size: 14px; color: #3c4043; }
+    ul { padding-left: 22px; margin: 8px 0; }
+    li { margin: 6px 0; font-size: 14px; color: #3c4043; }
+    .key {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #f1f3f4;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #3c4043;
+      box-shadow: 0 1px 0 #dadce0;
+    }
+    .demo {
+      background: #f8f9fa;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #3c4043;
+      margin: 10px 0;
+      border-left: 3px solid #4285f4;
+      word-break: break-all;
+    }
+    .demo .old { background: #fce8e6; padding: 1px 4px; border-radius: 2px; text-decoration: line-through; opacity: 0.7; }
+    .demo .new { background: #e6f4ea; padding: 1px 4px; border-radius: 2px; font-weight: 600; color: #137333; }
+    .tip {
+      background: #fef7e0;
+      border-left: 3px solid #fbbc04;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 13px;
+      color: #3c4043;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .card {
+      background: #f8f9fa;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #e8eaed;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 13px; color: #1a73e8; }
+    .card p { font-size: 12px; margin: 0; color: #5f6368; }
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+      text-align: center;
+      font-size: 12px;
+      color: #80868b;
+    }
+    .platform-toggle {
+      display: inline-flex;
+      background: #f1f3f4;
+      border-radius: 6px;
+      padding: 2px;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+    .platform-toggle span {
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      color: #5f6368;
+    }
+    .platform-toggle span.active {
+      background: white;
+      color: #1a73e8;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .flow {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+      align-items: stretch;
+    }
+    .flow-step {
+      flex: 1;
+      background: #f8fbff;
+      border: 1px solid #d2e3fc;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #3c4043;
+      position: relative;
+    }
+    .flow-step b { display: block; color: #1a73e8; font-size: 13px; margin-bottom: 4px; }
+    .flow-step::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #1a73e8;
+      font-weight: bold;
+      z-index: 1;
+    }
+    .flow-step:last-child::after { content: ''; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="logo">U</div>
+      <h1>URL 参数粘贴替换</h1>
+      <p class="subtitle">把剪贴板里的内容一键写入当前页面 URL 的指定参数并跳转</p>
+    </div>
+
+    <h2>解决了什么</h2>
+    <p>调试或日常工作中经常需要"把当前 URL 里某个参数的值换成另一个 ID 看下一条数据"。手动改 URL 麻烦又容易出错——这个插件让你<b>复制 → 一键完成</b>。</p>
+    <div class="demo">
+      https://example.com/order?orderId=<span class="old">A1B2C3</span>&from=email<br>
+      ↓ 剪贴板里是 <b>X9Y8Z7</b>，点一下参数行<br>
+      https://example.com/order?orderId=<span class="new">X9Y8Z7</span>&from=email
+    </div>
+
+    <h2>最快的工作流（1 次点击）</h2>
+    <div class="flow">
+      <div class="flow-step"><b>1. 复制</b>在任意位置复制要写入的值</div>
+      <div class="flow-step"><b>2. 点开插件</b>剪贴板自动读取，列出所有参数</div>
+      <div class="flow-step"><b>3. 点击参数行</b>立即替换 + 跳转</div>
+    </div>
+
+    <h2><span class="step-num">1</span>基本使用</h2>
+    <ul>
+      <li>插件打开后顶部黄色条会显示当前剪贴板内容（首次使用 Chrome 会请求权限）</li>
+      <li>每行参数显示：<b>参数名 → 新值</b>（绿色），下方是 <span style="text-decoration:line-through;color:#c5221f">旧值</span></li>
+      <li><b>点击任意一行 → 立即替换该参数 + 跳转</b>，无需勾选、无需点确认</li>
+      <li>悬停时右侧会出现「替换」按钮，点击效果相同</li>
+    </ul>
+
+    <h2><span class="step-num">2</span>批量替换多个参数</h2>
+    <p>需要把多个参数都改成同一个值时（比如 <code>fromId</code> 和 <code>toId</code> 都填同一个用户 ID）：</p>
+    <ul>
+      <li>勾选每行左侧的复选框（可勾多个）</li>
+      <li>底部弹出「替换 N 个参数并跳转」按钮，点一下完成</li>
+      <li>下次打开插件，上次勾选的参数会被<b>自动重新勾选</b>，重复操作只需点确认按钮</li>
+    </ul>
+
+    <h2><span class="step-num">3</span>快捷键（0 次点击）
+      <span class="platform-toggle">
+        <span class="active" data-os="win">Windows</span>
+        <span data-os="mac">Mac</span>
+      </span>
+    </h2>
+    <p>用过一次后，<b>不打开插件</b>也能继续替换：</p>
+    <p style="text-align:center; margin: 16px 0;">
+      <span class="key" id="shortcut" style="font-size:16px; padding:6px 14px;">Ctrl + Shift + U</span>
+    </p>
+    <p>按下快捷键 = 用<b>当前剪贴板内容</b>替换<b>上次替换过的参数</b>（单个或多个）并跳转。日常迭代只需：复制新值 → 按快捷键。</p>
+    <div class="tip">
+      💡 想改快捷键？打开 <b>chrome://extensions/shortcuts</b>，找到本插件自定义。<br>
+      如果 <code>Ctrl+Shift+U</code> 没反应（被输入法占用），改成 <code>Alt+Shift+U</code> 通常没冲突。
+    </div>
+
+    <h2><span class="step-num">4</span>其他细节</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>蓝色边 = 上次替换</h3>
+        <p>最近替换过的参数会有蓝色左边框，方便重复操作。</p>
+      </div>
+      <div class="card">
+        <h3>剪贴板刷新</h3>
+        <p>切换页面后剪贴板内容更新了？点黄色条右侧的"刷新"重新读取。</p>
+      </div>
+      <div class="card">
+        <h3>搜索 + 回车</h3>
+        <p>参数多时输入关键字过滤，回车直接替换匹配项。</p>
+      </div>
+      <div class="card">
+        <h3>记住批量选择</h3>
+        <p>批量替换的参数组合会被记住，下次打开自动勾选。</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      随时可以从插件 popup 右上角的 <b>?</b> 或底部链接重新打开本页面 · v1.3.0
+    </div>
+  </div>
+
+  <script>
+    const isMac = /Mac/i.test(navigator.platform) || /Mac/i.test(navigator.userAgent);
+    const shortcutEl = document.getElementById('shortcut');
+    const toggles = document.querySelectorAll('.platform-toggle span');
+    function setOS(os) {
+      shortcutEl.textContent = os === 'mac' ? '⌘ + ⇧ + U' : 'Ctrl + Shift + U';
+      toggles.forEach(t => t.classList.toggle('active', t.dataset.os === os));
+    }
+    toggles.forEach(t => t.addEventListener('click', () => setOS(t.dataset.os)));
+    setOS(isMac ? 'mac' : 'win');
+  </script>
+</body>
+</html>

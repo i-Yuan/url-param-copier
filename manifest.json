@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "URL 参数粘贴替换",
+  "version": "1.3.0",
+  "description": "将剪贴板内容一键粘贴到当前页面 URL 的指定参数并跳转",
+  "permissions": ["activeTab", "storage", "scripting", "notifications", "clipboardRead", "clipboardWrite"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "URL 参数粘贴替换 (Ctrl+Shift+U 快速替换上次参数)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "replace-last-param": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "用剪贴板替换上次使用的参数值并跳转"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
